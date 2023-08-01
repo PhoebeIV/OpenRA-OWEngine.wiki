@@ -1,7 +1,7 @@
 ## Here's a list of the traits, their properties and what they do.
 
 ### Conditional traits
-- GrantConditionIfOwnerIsNeutral
+- [GrantConditionIfOwnerIsNeutral](https://github.com/PhoebeIV/OpenRA-Engine/wiki/GrantConditionIfOwnerIsNeutral)
 - GrantConditionOnMinelaying
 - GrantConditionWhileProducing
 - GrantDelayedCondition
