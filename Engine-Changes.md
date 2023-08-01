@@ -12,6 +12,28 @@ Here's a list of the new traits we use in OW that is not in the current version 
 - ParachuteCargoOnCondition
 - TransformOnCondition
 
-### Other traits
-- BaseSpawnerMaster: "This actor can spawn actors."
-- BaseSpawnerSlave
+### Crate traits
+- GiveRandomActorCrateAction / EligibleForRandomActorCrate
+
+### Support power traits
+- FireArmamentPower
+
+### [Other traits](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Other-Traits)
+- AutoDeployer
+- BaseSpawnerMaster / BaseSpawnerSlave
+- CarrierMaster / CarrierSlave
+- MobSpawnerMaster / MobSpawnerSlave
+- ChronoResourceDelivery
+- ConvertsDamageToHealth
+- DoesNotBlock
+- ExplodeWeapon
+- Mirage
+- PeriodicProducer
+- PointDefense
+- ResourceCrusher
+- Shielded
+- TeleportNetwork / TeleportNetworkPrimaryExit / TeleportNetworkTransportable
+
+### Warheads
+- SpawnActorWarhead
+- SentAirstrikeWarhead
