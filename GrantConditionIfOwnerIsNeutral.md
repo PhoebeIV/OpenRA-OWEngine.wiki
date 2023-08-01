@@ -1,4 +1,4 @@
-Grants a condition if the owner is the Neutral player.
+Grants a condition if the owner is the Neutral player. [Link to code](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Conditions/GrantConditionIfOwnerIsNeutral.cs).
 
 | Property | Function | Default |
 | :--------------------------------- | ----------------------------------- | ------------------------------: |
