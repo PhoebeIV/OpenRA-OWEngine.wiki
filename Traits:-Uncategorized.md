@@ -176,3 +176,58 @@ This actor can destroy weaponry. Currently supported projectile types: Bullet, M
 | PointDefenseTypes (string, set) | What kind of projectiles can this actor shoot at. | null |
 | ValidStances | What diplomatic stances are affected. Can be: `None`, `Neutral`, `Ally`, `Enemy` | Neutral, Enemy |
 | RequiresCondition (string, optional) | Does this trait require a condition? | null |
+
+## [ResourceCrusher](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/ResourceCrusher.cs)
+Allows the actor to crush and refine resources.
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| ResourceType (string) | The resource this actor can crush. | null |
+| ValueModifier (int) | Percentage of the resource value earned. | 100|
+| ShowTicks (bool) | Show visual for resources earned. | false | 
+| TickLifetime (int) | Time in ticks the visual lasts. | 30 |
+| NotifyOtherActors (bool) | Notify other actors (purifiers etc) on successful crushing. | false |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
+
+
+## [Shielded](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Shielded.cs)
+Grants a shield with its own health pool. Main health pool is unaffected by damage until the shield is broken.
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| MaxStrength (int) | The strength of the shield (amount of damage it will absorb). Set to -1 to default to actor's max HP | 1000 |
+| RegenDelay (int) | Delay in ticks after absorbing damage before the shield will regenerate. | 0 |
+| RegenAmount (int) | Amount to recharge at each interval. | 0 |
+| RegenInterval (int) | Number of ticks between each `RegenAmount` recharged. | 25 |
+| RemoveOnDisable (bool) | Deplete shields if the trait is disabled? | true |
+| HideBarWhenFull (bool) | Hides selection bar when shield is at max strength. | false |
+| ShowSelectionBar (bool) | Show the shield health bar when selected? | true |
+| SelectionBarColor (color) | Color of the bar. | 80C8FF |
+| ShieldsUpCondition (string) | Condition to grant when shields are active. | null |
+| ShieldsDamagedCondition (string) | Condition to grant when shields are active but damaged. | null |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
+
+
+## [TeleportNetwork](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/TeleportNetwork.cs)
+This actor can teleport actors like Nydus canals in SC1. Assuming static object.
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| Type (string, required) | Type of TeleportNetwork that pairs up, in order for it to work. *Note: Appears to not be in use* | null |
+| ValidStances | PlayerRelationships requirement that targeted TeleportNetwork has to meet in order to teleport units. Can be: `None`, `Neutral`, `Ally`, `Enemy` | Ally |
+
+## [TeleportNetworkPrimaryExit](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/TeleportNetworkPrimaryExit.cs)
+Used with TeleportNetwork trait for primary exit designation.
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| PrimaryCondition (string) | The condition to grant to self while this is the primary building. | null |
+| SelectionNotification (string) | The speech notification to play when selecting a primary exit. | PrimaryBuildingSelected |
+| PrimaryCursor (string) | Cursor to display to be able to select the primary building. | deploy |
+
+
+## [TeleportNetworkTransportable](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/TeleportNetworkTransportable.cs)
+Can use actors with the matching TeleportNetwork trait. *Note: Doesn't refer or check for the `Type` defined on the TeleportNetwork actor.*
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| Voice (string) | Voice line to play when ordered to enter a `TeleportNetwork` actor | Action |
+| EnterCursor (string) | Cursor shown when cursor is hovering over a `TeleportNetwork` actor | enter |
+| EnterBlockedCursor (string) | | enter-blocked |
+
+
