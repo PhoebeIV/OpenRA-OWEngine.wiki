@@ -59,3 +59,120 @@ Refer to the [BaseSpawnerSlave](https://github.com/PhoebeIV/OpenRA-Engine/wiki/T
 | Property | Function | Default |
 | :--------------------------------- | ----------------------------------- | ------------------------------: |
 | LandingDistance (WDist) | Move this close to the spawner, before entering it. | 5c0 |
+
+## [MobSpawnerMaster](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/MobSpawnerMaster.cs) / [Slave](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/MobSpawnerSlave.cs)
+This actor can spawn actors that should have the MobSpawnerSlave trait on them.
+
+### MobSpawnerMaster
+Refer to the [BaseSpawnerMaster](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Uncategorized#basespawnermaster) trait for additional properties. Note: *AggregateHealth doesn't work and will crash.* 
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| ExitByBudding (bool) | Spawn at a member, not the nexus? | true |
+| SlavesHaveFreeWill (bool) Can the slaves be controlled independently? | false |
+| AggregateHealth (bool) | This is a dummy spawner like in C&C Generals and use virtual position and health. | False |
+| AggregateHealthUpdateDelay (int) | Just a visual parameter, doesn't affect the game. | 17 |
+
+### MobSpawnerSlave
+Attach this to an actor spawned by a MobSpawnerMaster. No properties - refer to the [BaseSpawnerSlave](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Uncategorized#basespawnerslave) trait for additional properties.
+
+## [ChronoResourceDelivery](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/ChronoResourceDelivery.cs)
+When returning to a refinery to deliver resources, this actor will teleport if possible. Requires Harvester trait attached.
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| CheckTeleportDelay (int) | The number of ticks between each check to see if we can teleport to the refinery. | 10 |
+| Image (string) | Image used for the teleport effects. Defaults to the actor's type. | null |
+| WarpInSequence (string) | Sequence used for the effect played where the harvester jumped from. | null |
+| WarpOutSequence (string) | Sequence used for the effect played where the harvester jumped to. | null |
+| Palette (string) | Palette to render the warp in/out sprites in. | effect |
+| WarpInSound (string) | Sound to play where the harvester jumped from. | null |
+| WarpOutSound (string) | Sound to play where the harvester jumped to. | null |
+| AudibleThroughFog (bool) | Does the sound play under shroud or fog? | true |
+| SoundVolume (float) | Volume the WarpInSound and WarpOutSound played at. | 1.0 |
+| ExposeInfectors (bool) | *Not in use* | true | 
+| Condition (string) | The condition to grant during teleport. | null |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
+| PauseOnCondition (string, optional) | What condition pauses this trait? | null |
+
+
+## [ConvertsDamageToHealth](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/ConvertsDamageToHealth.cs)
+Health gained per damage dealt. Essentially leech/vampire/lifesteal.
+
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| DamagePercentConverted (int) | Percentage of damage dealt that is converted to health. | 100 |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
+
+
+## [DoesNotBlock](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/DoesNotBlock.cs)
+Actor with this trait can be passed through by actors with the specified target types.
+
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| TargetTypes (string, set) | Target types to allow to pass through. | null |
+
+### Use case
+Could be used for line build walls that can be traversed.
+
+
+## [ExplodeWeapon](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/ExplodeWeapon.cs)
+Explodes a weapon at the actor's position when enabled. `ReloadDelay`/`BurstDelays` in the defined weapon are used as explosion intervals.
+
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| Weapon (string, required) | The weapon defined in /weapons to fire. | null |
+| ResetReloadWhenEnabled (bool) | Reset reload delay when the trait is turned on? | true |
+| AmmoPoolName (string) | Which limited ammo pool (if present) should this weapon be assigned to. | null |
+| LocalOffset (WVec) | Explosion offset relative to actor's position. | 0,0,0 |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
+
+### Use case
+Currently used on SeedsResource nodes to remove Zerg Creep from blocking them.
+
+
+## [Mirage, MirageTarget, MirageTooltip](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Mirage.cs)
+
+### Mirage
+This actor can appear as a different actor in specific situations.
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| InitialDelay (int) | Time in ticks for the initial mirage effect. | 25 |
+| RevealDelay (int) | Time in ticks for the reveal. | 25 |
+| RevealOn | Events leading to the actor getting revealed. Possible values are: `Attack`, `Move`, `Unload`, `Infiltrate`, `Demolish`, `Dock`, `Damage`, `Heal` and `SelfHeal`. | Attack, Unload, Infiltrate, Demolish, Dock | 
+| EffectiveOwner (string) | Map player to use as an effective owner when actor is a mirage. | Neutral |
+| MirageCondition (string) | Granted when the mirage is active. | null | 
+| DefaultTargetTypes (string) | Fallback to these actors if no actor with `MirageTarget` exist on the map. | null |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
+| PauseOnCondition (string, optional) | What condition pauses this trait? | null |
+
+### MirageTarget
+Tag trait for trees (or any actor) used as mirage. No properties.
+
+### MirageTooltip
+Overrides the default Tooltip to aid in deceiving enemy players.
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
+
+## [PeriodicProducer](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/PeriodicProducer.cs)
+Periodically produces an actor without using the standard production queue.
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| Actors (string, set, required) | Actors to produce. Define this like paradrop support power. ie. e1,e1,e1,e3,e3 | null |
+| Type (string, required) | Production queue type to use. ie. Infantry | null |
+| ReadyAudio (string) | Notification played when production is activated. As per defined in notifications.yaml | null |
+| BlockedAudio (string) | Notification played when an exit is blocked. As per defined in notifications.yaml | null |
+| ChargeDuration (int) | Duration (in ticks) between productions. | 1000 |
+| ResetTraitOnEnable (bool) | Reset the `ChargeDuration` when this trait is enabled? | false |
+| ShowSelectionBar (bool) | Show a build progress bar? | false | 
+| ChargeColor (color) | Color of the progress  bar. | FF8C00 |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
+| PauseOnCondition (string, optional) | What condition pauses this trait? | null |
+
+## [PointDefense](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/PointDefense.cs)
+This actor can destroy weaponry. Currently supported projectile types: Bullet, Missile, GravityBomb
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| Armament (string, required) | Armament trait `Name` to use for point defense. ie. primary | null |
+| PointDefenseTypes (string, set) | What kind of projectiles can this actor shoot at. | null |
+| ValidStances | What diplomatic stances are affected. Can be: `None`, `Neutral`, `Ally`, `Enemy` | Neutral, Enemy |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
