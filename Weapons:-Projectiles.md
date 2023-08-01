@@ -1,1 +1,2 @@
-## None added yet
+## Changes to existing projectiles
+- Bullet, Missile and GravityBomb have been edited to contain a `PointDefenseType` property. See [PointDefense](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Uncategorized#pointdefense).
