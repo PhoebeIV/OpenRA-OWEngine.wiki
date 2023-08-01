@@ -1,7 +1,9 @@
 Grants a condition if the owner is the Neutral player.
 
-Properties
-- Condition: The condition to grant.
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| Condition (string) | The condition to grant. | null |
+
 
 Example
 
