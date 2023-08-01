@@ -1,6 +1,6 @@
 Here's a list of the new traits we use in OW that is not in the current version of OpenRA, their properties and what they do.  Click header links for more information.
 
-### [Conditional traits](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Conditional-Traits/)
+### [Conditional traits](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Conditions)
 - GrantConditionIfOwnerIsNeutral
 - GrantConditionOnMinelaying
 - GrantConditionWhileProducing
@@ -12,13 +12,13 @@ Here's a list of the new traits we use in OW that is not in the current version 
 - ParachuteCargoOnCondition
 - TransformOnCondition
 
-### Crate traits
+### [Crate traits](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Crate)
 - GiveRandomActorCrateAction / EligibleForRandomActorCrate
 
-### Support power traits
+### [Support power traits](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Support-Powers)
 - FireArmamentPower
 
-### [Other traits](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Other-Traits)
+### [General traits](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Uncategorized)
 - AutoDeployer
 - BaseSpawnerMaster / BaseSpawnerSlave
 - CarrierMaster / CarrierSlave
@@ -34,6 +34,9 @@ Here's a list of the new traits we use in OW that is not in the current version 
 - Shielded
 - TeleportNetwork / TeleportNetworkPrimaryExit / TeleportNetworkTransportable
 
-### Warheads
+### [Warheads](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Weapons:-Warheads)
 - SpawnActorWarhead
 - SentAirstrikeWarhead
+
+### Projectiles
+- [none yet]
