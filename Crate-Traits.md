@@ -15,7 +15,7 @@ Tag trait for `GiveRandomActorCrateAction` crate action.
 | :--------------------------------- | ----------------------------------- | ------------------------------: |
 | Type (string) | The matching 'Type' property on the given `GiveRandomActorCrateAction`| crateunit |
 
-### Use case:
+### Use case
 You want to use this trait to define a list of certain actors, for a `GiveRandomActorCrateAction`. For example, if you want all infantry to be included in a `GiveRandomActorCrateAction` for type "infantry", then you would give all infantry actors the `EligibleForRandomActorCrate` with the type set to "infantry".
 
 	^Infantry:
