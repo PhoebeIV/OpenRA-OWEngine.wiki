@@ -1,6 +1,6 @@
 ## Here's a list of the traits, their properties and what they do.
 
-###Conditional traits
+### Conditional traits
 - GrantConditionIfOwnerIsNeutral
 - GrantConditionOnMinelaying
 - GrantConditionWhileProducing
@@ -12,5 +12,6 @@
 - ParachuteCargoOnCondition
 - TransformOnCondition
 
+### Other traits
 - BaseSpawnerMaster: "This actor can spawn actors."
 - BaseSpawnerSlave
