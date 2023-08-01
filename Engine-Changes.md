@@ -15,6 +15,9 @@ Here's a list of the new traits we use in OW that is not in the current version 
 ### [Crate traits](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Crate)
 - GiveRandomActorCrateAction / EligibleForRandomActorCrate
 
+### [Multiplier traits](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Multipliers)
+- ShieldRegenMultiplier
+
 ### [Support power traits](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Support-Powers)
 - FireArmamentPower
 
