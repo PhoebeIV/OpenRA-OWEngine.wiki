@@ -5,9 +5,9 @@ Allow this actor to automatically issue deploy orders on selected events. Requir
 | :--------------------------------- | ----------------------------------- | ------------------------------: |
 | DeployTrigger | Events leading to the actor getting uncloaked. Possible values are: `None`, `Attack`, `Damage`, `Heal`, `Periodically`, `BecomingIdle`. | Attack, Damage |
 | DeployChance (int) | Percentage of 100 chance of deploying when the trigger activates. | 50 |
-| RequiresCondition (string, optional) | Does this trait require a condition? | null |
 | DeployTicks (int) | Delay between two successful deploy orders. | 2500 |
 | UndeployTicks (int) | Delay to wait for the actor to undeploy (if capable to) after a successful deploy. | 450 |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
 
 ### Use case
 Prefilled APCs that can only be built by AI players, or vehicles that require deployment to attack.
