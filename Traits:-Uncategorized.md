@@ -40,7 +40,10 @@ Attach this to an actor spawned by a SpawnerMaster.
 | GrantConditionWhenMasterIsPaused | The condition to grant when the master trait is paused. Example: BaseSpawnerMaster has been disabled by an EMP or Low power. | null |
 
 ## [CarrierMaster](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/CarrierMaster.cs) / [Slave](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/CarrierSlave.cs)
-This actor can spawn actors that should have the CarrierSlave trait on them. Said actors will return to the CarrierMaster to rearm. Refer to the BaseSpawnerMaster trait for additional properties.
+This actor can spawn actors that should have the CarrierSlave trait on them. Said actors will return to the CarrierMaster to rearm. 
+
+### CarrierMaster
+Refer to the [BaseSpawnerMaster](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Uncategorized#basespawnermaster) trait for additional properties.
 | Property | Function | Default |
 | :--------------------------------- | ----------------------------------- | ------------------------------: |
 | SpawnIsMissile (bool) | Slave is a missile that dies and not return. | false |
@@ -51,4 +54,8 @@ This actor can spawn actors that should have the CarrierSlave trait on them. Sai
 | LoadedCondition (string) | The condition to grant to self while spawned units are loaded. Condition can stack with multiple spawns. | null |
 | SpawnContainConditions (string, dictionary) | Conditions to grant when specified actors are contained inside the transport.  A dictionary of [actor id]: [condition].  | null |
 
-wip
+### CarrierSlave
+Refer to the [BaseSpawnerSlave](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Uncategorized#basespawnerslave) trait for additional properties.
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| LandingDistance (WDist) | Move this close to the spawner, before entering it. | 5c0 |
