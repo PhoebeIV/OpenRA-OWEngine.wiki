@@ -41,8 +41,8 @@ When it's activated, grants a condition periodically.
 | ActiveDuration (int) | The range of time (in ticks) with the condition being enabled. Enter 2 values to indicate a random range, ie. 500,1000 | 100 |
 | StartsGranted (bool) | When this trait is activated, does it give the condition straight away? | false |
 | ShowSelectionBar (bool) | Display a timer bar akin to the invulnerability or frenzy timer bar? | false |
-| CooldownColor (color) | Color of the cooldown bar. | DarkRed |
-| ActiveColor (color) | Color of the active bar. | DarkMagenta |
+| CooldownColor (color) | Color of the cooldown bar. | 8B0000 |
+| ActiveColor (color) | Color of the active bar. | 8B008B |
 | RequiresCondition (string, optional) | Does this trait require a condition? | null |
 | PauseOnCondition (string, optional) | What condition pauses this trait? | null |
 
@@ -57,8 +57,8 @@ Activates based on the attached actor's actions. Grants a condition periodically
 | Triggers | Events that trigger this trait.  Can be: None, Attack, Move, Damage, Heal. | Damage |
 | StartsCharged (bool) | When this trait is activated, does it give the condition straight away? | false |
 | ShowSelectionBar (bool) | Display a timer bar akin to the invulnerability or frenzy timer bar? | false |
-| CooldownColor (color) | Color of the cooldown bar. | DarkRed |
-| ActiveColor (color) | Color of the active bar. | DarkMagenta |
+| CooldownColor (color) | Color of the cooldown bar. | 8B0000 |
+| ActiveColor (color) | Color of the active bar. | 8B008B |
 | RequiresCondition (string, optional) | Does this trait require a condition? | null |
 | PauseOnCondition (string, optional) | What condition pauses this trait? | null |
 
