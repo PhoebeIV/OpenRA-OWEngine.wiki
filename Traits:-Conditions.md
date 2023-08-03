@@ -6,7 +6,7 @@ Grants a condition if the owner is the Neutral player.
 | Condition (string) | The condition to grant. | null |
 
 
-Example
+### Example
 
 
 	GrantConditionIfOwnerIsNeutral:
@@ -16,7 +16,7 @@ Example
 
 
 ## [GrantConditionOnMinelaying](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Conditions/GrantConditionOnMinelaying.cs)
-Grants a condition when a [Minelayer](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Minelayer.cs) is laying mines.
+Grants a condition when a [Minelayer](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Minelayer.cs) is laying mines. This condition is actually in the base OpenRA game but only recently added, so it's here in case it isn't in their documentation yet.
 
 | Property | Function | Default |
 | :--------------------------------- | ----------------------------------- | ------------------------------: |
@@ -30,6 +30,21 @@ Grants a condition to the actor when it's [ProductionQueue](https://github.com/P
 | Property | Function | Default |
 | :--------------------------------- | ----------------------------------- | ------------------------------: |
 | Condition (string) | The condition to grant. | null |
+
+## [GrantDelayedCondition](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Conditions/GrantDelayedCondition.cs)
+Gives a condition to the actor after a delay.
+
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| Condition (string) | The condition to grant. | null |
+| Delay (int) | Number of ticks to wait before granting the condition. Two values indicate a random delay range. | 50 |
+| RevokeOnDisabled (bool) | If the trait is disabled, revoke the condition and reset the delay. | false |
+| RevokeOnPaused (bool) | If the trait is paused, revoke the condition and reset the delay. | false |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
+| PauseOnCondition (string, optional) | What condition pauses this trait? | null |
+
+### Use case
+Currently used with the Zerg Hatchery, to give AI the Lair or Hive upgrade for free after a certain time of meeting the tech prerequisites, since for some reason they are no longer placing the plugs on that structure.
 
 ## [GrantPeriodicCondition](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Conditions/GrantPeriodicCondition.cs)
 When it's activated, grants a condition periodically.
@@ -45,6 +60,9 @@ When it's activated, grants a condition periodically.
 | ActiveColor (color) | Color of the active bar. | 8B008B |
 | RequiresCondition (string, optional) | Does this trait require a condition? | null |
 | PauseOnCondition (string, optional) | What condition pauses this trait? | null |
+
+### Use case
+Currently used on resource nodes to have random 'bursts' of increased SeedsResource output.
 
 ## [GrantPeriodicConditionOnEvent](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Conditions/GrantPeriodicConditionOnEvent.cs)
 Activates based on the attached actor's actions. Grants a condition periodically. Mostly the same as the above, but StartsGranted is changed to StartsCharged.
@@ -72,7 +90,6 @@ When it's activated, this gives a condition to the actor for a limited time.
 | Duration (int) | Number of ticks to wait before revoking the condition. | 50 |
 | RequiresCondition (string, optional) | Does this trait require a condition? | null |
 | PauseOnCondition (string, optional) | What condition pauses this trait? | null |
-
 
 ## [GrantTimedConditionOnDeploy](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Conditions/GrantTimedConditionOnDeploy.cs)
 When it's activated, this gives a condition to the actor for a limited time when it deploys. This could be used for a unit that can deploy only for a limited time.
