@@ -203,6 +203,8 @@ Grants a shield with its own health pool. Main health pool is unaffected by dama
 | SelectionBarColor (color) | Color of the bar. | 80C8FF |
 | ShieldsUpCondition (string) | Condition to grant when shields are active. | null |
 | ShieldsDamagedCondition (string) | Condition to grant when shields are active but damaged. | null |
+| BypassDamageTypes | DamageTypes that are able to bypass the shield and damage the actor directly. | null |
+| OverrideDamageType | Mostly a hack, you preferably want this to be something not used by anything else. | null |
 | RequiresCondition (string, optional) | Does this trait require a condition? | null |
 
 
