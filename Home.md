@@ -21,3 +21,19 @@ Table for angles:
 | West | 768 | X  | 256 | East |
 | | 640 | 512 | 384 ||
 | | | South| ||
+
+Building footprints:
+| Symbol | Meaning|
+|:---: | :--- |
+| x | Occupied |
+| X | Occupied, untargetable cell |
+| = | Occupied, passable |
+| + | Occupied, passable only during transit |
+| _ | Empty | 
+
+Cluster warhead footprints:
+| Symbol | Meaning|
+|:---: | :--- |
+| x | Potentially targeted cell |
+| X | Always targeted cell |
+| _ | Empty | 
