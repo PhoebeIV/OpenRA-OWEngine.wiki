@@ -45,7 +45,7 @@ Here's a list of the new traits we use in OW that is not in the current version 
 - SpawnActor
 - SpawnRandomActor
 
-### Projectiles
+### [Projectiles](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Weapons:-Projectiles)
 - Bullet, Missile and GravityBomb have been edited to contain a `PointDefenseType` property. See [PointDefense](https://github.com/PhoebeIV/OpenRA-Engine/wiki/Traits:-Uncategorized#pointdefense).
 - AthenaProjectile
 - ElectricBolt
