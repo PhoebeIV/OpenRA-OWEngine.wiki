@@ -112,6 +112,13 @@ When it's activated, this gives a condition to the actor for a limited time when
 | RequiresCondition (string, optional) | Does this trait require a condition? | null |
 | PauseOnCondition (string, optional) | What condition pauses this trait? | null |
 
+## [GrantConditionOnOwnerName](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Conditions/GrantConditionOnOwnerName.cs)
+Grant a condition if the actor's player name matches `PlayerName`
+
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| Condition (string) | The condition to grant. | null |
+| PlayerName (string) | Name of the player that the actor needs to belong to. | "Creeps" |
 
 ## [ParachuteCargoOnCondition](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Conditions/ParachuteCargoOnCondition.cs)
 When this trait is activated, it will parachute its cargo.
