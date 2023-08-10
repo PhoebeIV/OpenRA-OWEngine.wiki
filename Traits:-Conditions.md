@@ -15,6 +15,17 @@ Grants a condition if the owner is the Neutral player.
 		RequiresCondition: i_am_neutral
 
 
+## [GrantConditionOnDamage](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Conditions/GrantConditionOnDamage.cs)
+Grants a timed condition to the actor on taking damage.
+
+| Property | Function | Default |
+| :--------------------------------- | ----------------------------------- | ------------------------------: |
+| Condition (string) | The condition to grant. | null |
+| Duration (int) | Number of ticks to wait before revoking the condition. | 25 |
+| DamageTypes (string, set) | The DamageTypes that trigger this condition | default |
+| ValidRelationships | Valid relationships of the attacker for triggering the condition. Can be `Neutral`, `Enemy`, `Ally` | Neutral, Enemy |
+| RequiresCondition (string, optional) | Does this trait require a condition? | null |
+
 ## [GrantConditionOnMinelaying](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Conditions/GrantConditionOnMinelaying.cs)
 Grants a condition when a [Minelayer](https://github.com/PhoebeIV/OpenRA-Engine/blob/bleed/OpenRA.Mods.Common/Traits/Minelayer.cs) is laying mines. This condition is actually in the base OpenRA game but only recently added, so it's here in case it isn't in their documentation yet.
 
